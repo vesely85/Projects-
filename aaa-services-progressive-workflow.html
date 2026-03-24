@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAA Services — Progressive Technology & Process Workflow</title>
+<style>
+  :root {
+    --color-wos: #2563EB;
+    --color-wos-light: #DBEAFE;
+    --color-wos-bg: #EFF6FF;
+    --color-tl: #7C3AED;
+    --color-tl-light: #EDE9FE;
+    --color-tl-bg: #F5F3FF;
+    --color-hr: #059669;
+    --color-hr-light: #D1FAE5;
+    --color-hr-bg: #ECFDF5;
+    --color-phase: #F59E0B;
+    --color-phase-light: #FEF3C7;
+    --color-phase-bg: #FFFBEB;
+    --color-integration: #EC4899;
+    --color-integration-light: #FCE7F3;
+    --color-integration-bg: #FDF2F8;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-500: #6B7280;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --gray-800: #1F2937;
+    --gray-900: #111827;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--gray-50); color: var(--gray-800); line-height: 1.6; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1E293B 0%, #334155 50%, #475569 100%);
+    color: white; padding: 48px 32px 40px; position: relative; overflow: hidden;
+  }
+  .header::after {
+    content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .header-content { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .header h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .header .subtitle { font-size: 18px; opacity: 0.85; margin-bottom: 20px; font-weight: 400; }
+  .header-meta { display: flex; gap: 24px; flex-wrap: wrap; font-size: 13px; opacity: 0.7; }
+  .header-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* Navigation */
+  .nav-bar {
+    background: white; border-bottom: 1px solid var(--gray-200);
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 32px;
+    display: flex; gap: 0; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  }
+  .nav-btn {
+    padding: 14px 20px; font-size: 13px; font-weight: 600; cursor: pointer;
+    border: none; background: none; color: var(--gray-500); white-space: nowrap;
+    border-bottom: 3px solid transparent; transition: all 0.2s;
+  }
+  .nav-btn:hover { color: var(--gray-800); background: var(--gray-50); }
+  .nav-btn.active { color: var(--gray-900); border-bottom-color: var(--color-wos); }
+
+  /* Main layout */
+  .main { max-width: 1100px; margin: 0 auto; padding: 32px; }
+
+  /* Section */
+  .section { margin-bottom: 48px; scroll-margin-top: 70px; }
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--gray-200);
+  }
+  .section-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .section-title { font-size: 22px; font-weight: 700; color: var(--gray-900); }
+  .section-desc { font-size: 14px; color: var(--gray-500); margin-top: 2px; }
+
+  /* Area cards */
+  .area-card {
+    background: white; border-radius: 12px; border: 1px solid var(--gray-200);
+    margin-bottom: 16px; overflow: hidden; transition: box-shadow 0.2s;
+  }
+  .area-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .area-card-header {
+    padding: 20px 24px; cursor: pointer; display: flex;
+    align-items: center; justify-content: space-between; user-select: none;
+  }
+  .area-card-header:hover { background: var(--gray-50); }
+  .area-card-left { display: flex; align-items: center; gap: 14px; }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: white; flex-shrink: 0;
+  }
+  .area-card-title { font-size: 16px; font-weight: 600; color: var(--gray-800); }
+  .area-card-owner {
+    font-size: 12px; color: var(--gray-500); margin-top: 2px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .chevron {
+    width: 20px; height: 20px; transition: transform 0.3s; flex-shrink: 0; color: var(--gray-400);
+  }
+  .area-card.open .chevron { transform: rotate(180deg); }
+  .area-card-body {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+  }
+  .area-card.open .area-card-body { max-height: 3000px; }
+  .area-card-content { padding: 0 24px 24px; }
+
+  /* Detail items */
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .detail-item {
+    background: var(--gray-50); border-radius: 8px; padding: 14px 16px;
+    border-left: 3px solid var(--gray-300);
+  }
+  .detail-item.current { border-left-color: #EF4444; background: #FEF2F2; }
+  .detail-item.future { border-left-color: #10B981; background: #ECFDF5; }
+  .detail-item.challenge { border-left-color: #F59E0B; background: #FFFBEB; }
+  .detail-item.integration { border-left-color: var(--color-integration); background: var(--color-integration-bg); }
+  .detail-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray-500); margin-bottom: 4px; }
+  .detail-text { font-size: 14px; color: var(--gray-700); }
+
+  /* Tags */
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;
+    margin: 2px 4px 2px 0;
+  }
+  .tag-system { background: #DBEAFE; color: #1E40AF; }
+  .tag-risk { background: #FEE2E2; color: #991B1B; }
+  .tag-opportunity { background: #D1FAE5; color: #065F46; }
+  .tag-decision { background: #FEF3C7; color: #92400E; }
+  .tag-parallel { background: #EDE9FE; color: #5B21B6; }
+
+  /* Integration diagram */
+  .integration-diagram {
+    background: white; border-radius: 12px; border: 1px solid var(--gray-200);
+    padding: 32px; margin: 24px 0;
+  }
+  .diagram-title { font-size: 18px; font-weight: 700; color: var(--gray-900); margin-bottom: 20px; text-align: center; }
+  .diagram-row {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .diagram-box {
+    padding: 14px 24px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    text-align: center; min-width: 140px; border: 2px solid;
+  }
+  .diagram-arrow {
+    font-size: 20px; color: var(--gray-400); flex-shrink: 0;
+  }
+  .diagram-arrow-down { text-align: center; font-size: 24px; color: var(--gray-400); margin: 8px 0; }
+  .diagram-caption { font-size: 12px; color: var(--gray-500); text-align: center; margin-top: 4px; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 40px; margin: 24px 0; }
+  .timeline::before {
+    content: ''; position: absolute; left: 15px; top: 0; bottom: 0;
+    width: 3px; background: linear-gradient(to bottom, var(--color-phase), var(--color-hr));
+    border-radius: 2px;
+  }
+  .timeline-item { position: relative; margin-bottom: 28px; }
+  .timeline-dot {
+    position: absolute; left: -33px; top: 4px;
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 3px solid white; box-shadow: 0 0 0 2px var(--gray-300);
+  }
+  .timeline-date { font-size: 13px; font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
+  .timeline-content {
+    background: white; border-radius: 10px; padding: 16px 20px;
+    border: 1px solid var(--gray-200); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .timeline-title { font-size: 15px; font-weight: 600; color: var(--gray-800); margin-bottom: 6px; }
+  .timeline-desc { font-size: 13px; color: var(--gray-600); }
+  .timeline-tags { margin-top: 8px; }
+
+  /* Decision diamond */
+  .decision-box {
+    background: var(--color-phase-bg); border: 2px solid var(--color-phase);
+    border-radius: 10px; padding: 16px 20px; margin: 16px 0;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .decision-icon { font-size: 24px; flex-shrink: 0; }
+  .decision-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--color-phase); margin-bottom: 4px; }
+  .decision-text { font-size: 14px; color: var(--gray-700); }
+
+  /* Callout */
+  .callout {
+    background: #FDF2F8; border: 1px solid #FBCFE8; border-radius: 10px;
+    padding: 16px 20px; margin: 16px 0;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .callout-icon { font-size: 20px; flex-shrink: 0; }
+  .callout-text { font-size: 14px; color: var(--gray-700); }
+
+  /* Summary footer */
+  .summary-footer {
+    background: var(--gray-800); color: white; border-radius: 12px;
+    padding: 32px; margin-top: 48px;
+  }
+  .summary-footer h3 { font-size: 18px; margin-bottom: 16px; }
+  .summary-footer p { font-size: 14px; opacity: 0.85; margin-bottom: 12px; line-height: 1.7; }
+  .systems-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .system-badge {
+    padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .header { padding: 32px 20px; }
+    .header h1 { font-size: 24px; }
+    .main { padding: 20px 16px; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .nav-btn { padding: 12px 14px; font-size: 12px; }
+    .diagram-row { flex-direction: column; }
+    .diagram-arrow { transform: rotate(90deg); }
+  }
+
+  /* Print */
+  @media print {
+    .nav-bar { display: none; }
+    .area-card-body { max-height: none !important; }
+    .chevron { display: none; }
+    body { background: white; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-content">
+    <h1>AAA Services — Progressive Technology Workflow</h1>
+    <div class="subtitle">Phased evaluation and implementation plan for work order management, time & labor, and HR/payroll systems</div>
+    <div class="header-meta">
+      <span>Based on: AAA + Findd + ADP call — March 23, 2026</span>
+      <span>Participants: Josh Mueller (AAA), Josh (Findd), Nir Levy (ADP)</span>
+      <span>Version 1.0</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="navigateTo('overview', this)">Overview</button>
+    <button class="nav-btn" onclick="navigateTo('area1', this)">Work Order System</button>
+    <button class="nav-btn" onclick="navigateTo('area2', this)">Time & Labor</button>
+    <button class="nav-btn" onclick="navigateTo('area3', this)">HR & Payroll</button>
+    <button class="nav-btn" onclick="navigateTo('integrations', this)">Integration Map</button>
+    <button class="nav-btn" onclick="navigateTo('phasing', this)">Phased Approach</button>
+    <button class="nav-btn" onclick="navigateTo('next-steps', this)">Next Steps</button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- OVERVIEW -->
+  <div class="section" id="overview">
+    <div class="section-header">
+      <div class="section-icon" style="background: var(--gray-100);">
+        <span>&#x1F3AF;</span>
+      </div>
+      <div>
+        <div class="section-title">Situation Overview</div>
+        <div class="section-desc">The big picture: what AAA is solving for and why it matters</div>
+      </div>
+    </div>
+
+    <div class="area-card open">
+      <div class="area-card-header" onclick="toggleCard(this)">
+        <div class="area-card-left">
+          <div class="area-card-title">Current State & Challenge</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="area-card-body">
+        <div class="area-card-content">
+          <p style="font-size:14px; color: var(--gray-600); margin-bottom: 16px;">
+            AAA Services is a facility services organization processing approximately <strong>2,000 work orders per month</strong> (50% contract, 50% T&M) with 50–60 field technicians. The current tech stack is anchored on <strong>Microsoft Dynamics NAV</strong> — an older ERP that handles job costing, inventory, payroll (via Primo Payday), and invoicing. Work orders flow in from multiple sources (client portals, custom web portal, email to service desk) and are manually entered into NAV.
+          </p>
+          <p style="font-size:14px; color: var(--gray-600); margin-bottom: 16px;">
+            Ownership (Joanne) initiated a payroll system change, but payroll is tightly integrated with invoicing, time capture, burden rates, and job costing inside NAV — making an isolated swap extremely risky. Meanwhile, Josh Mueller has been advocating for a work order management system upgrade for three years.
+          </p>
+          <p style="font-size:14px; color: var(--gray-600); margin-bottom: 16px;">
+            <strong>The core question:</strong> What gets replaced first — payroll, the work order system, or both? And how do the pieces stay connected during the transition?
+          </p>
+          <div class="detail-grid">
+            <div class="detail-item current">
+              <div class="detail-label">Current Pain Points</div>
+              <div class="detail-text">
+                Manual work order entry via service desk, disconnected CRM, full-time employee reviewing/editing time cards daily, fragmented data across 7–8 people and systems, aging NAV version nearing end of support
+              </div>
+            </div>
+            <div class="detail-item future">
+              <div class="detail-label">Desired End State</div>
+              <div class="detail-text">
+                Unified work order system aligned with major clients (Corrigo), modern payroll via ADP, automated time capture with offline capability, streamlined billing, Power BI profitability dashboards pulling from all sources
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Three pillars visual -->
+    <div class="integration-diagram">
+      <div class="diagram-title">Three Areas of Transformation</div>
+      <div class="diagram-row">
+        <div class="diagram-box" style="background: var(--color-wos-bg); border-color: var(--color-wos); color: var(--color-wos);">
+          &#x1F4CB; Work Order<br>System of Record
+        </div>
+        <div class="diagram-box" style="background: var(--color-tl-bg); border-color: var(--color-tl); color: var(--color-tl);">
+          &#x23F1; Time & Labor<br>+ Work Order Execution
+        </div>
+        <div class="diagram-box" style="background: var(--color-hr-bg); border-color: var(--color-hr); color: var(--color-hr);">
+          &#x1F4B0; HR & Payroll<br>Components
+        </div>
+      </div>
+      <div class="diagram-arrow-down">&#x2195;&#xFE0F; How do these integrate with each other?</div>
+      <div class="diagram-row" style="margin-top: 12px;">
+        <div class="diagram-box" style="background: var(--color-phase-bg); border-color: var(--color-phase); color: #92400E; min-width: 280px;">
+          &#x1F4C5; Phased Approach — What happens when, and what runs in parallel?
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AREA 1: WORK ORDER SYSTEM OF RECORD -->
+  <div class="section" id="area1">
+    <div class="section-header">
+      <div class="section-icon" style="background: var(--color-wos-light);">
+        <span>&#x1F4CB;</span>
+      </div>
+      <div>
+        <div class="section-title">Area 1: Work Order System of Record</div>
+        <div class="section-desc">Evaluating the platform that manages work order intake, tracking, invoicing, and client communication</div>
+      </div>
+    </div>
+
+    <div class="area-card">
+      <div class="area-card-header" onclick="toggleCard(this)">
+        <div class="area-card-left">
+          <div class="step-num" style="background: var(--color-wos);">1</div>
+          <div>
+            <div class="area-card-title">Current State: NAV + Custom Portal + Service Desk</div>
+            <div class="area-card-owner">Multiple inbound channels manually funneled into NAV</div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="area-card-body">
+        <div class="area-card-content">
+          <p style="font-size:14px; color: var(--gray-600); margin-bottom: 12px;">
+            Today, work orders arrive from many sources — client work order platforms (especially Corrigo, used by ~20 of AAA's largest clients), AAA's custom in-house web portal, direct emails, and phone calls. All of these are manually entered into NAV by the service desk team.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-item current">
+              <div class="detail-label">Inbound Sources</div>
+              <div class="detail-text">Corrigo Enterprise (client platform), custom AAA web portal, email, phone calls, external CRM (proposals)</div>
+            </div>
+            <div class="detail-item current">
+              <div class="detail-label">Processing Today</div>
+              <div class="detail-text">Service desk staff manually enters every work order into NAV. CRM fires email to service desk for newly-jobbed proposals — re-keyed with quote number reference.</div>
+            </div>
+            <div class="detail-item challenge">
+              <div class="detail-label">Key Challenges</div>
+              <div class="detail-text">Double/triple data entry, no integration between CRM and NAV, human bottleneck at service desk, slow response to incoming tickets</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Volume</div>
+              <div class="detail-text">~2,000 work orders/month — 50% contract-based, 50% T&M one-off service</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="area-card">
+      <div class="area-card-header" onclick="toggleCard(this)">
+        <div class="area-card-left">
+          <div class="step-num" style="background: var(--color-wos);">2</div>
+          <div>
+            <div class="area-card-title">Evaluation: Corrigo Enterprise vs. Facilit</div>
+            <div class="area-card-owner">
+              <span class="tag tag-decision">Decision Required — Joanne</span>
+            </div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="area-card-body">
+        <div class="area-card-content">
+          <p style="font-size:14px; color: var(--gray-600); margin-bottom: 12px;">
+            Two primary platforms are being evaluated for the work order system of record. Josh Mueller has been leaning toward Corrigo for strategic reasons, but both have distinct advantages.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-item" style="border-left-color: var(--color-wos);">
+              <div class="detail-label">Corrigo Enterprise</div>
+              <div class="detail-text">
+                <strong>Strategic advantage:</strong> ~20 of AAA's largest clients already use Corrigo. Working in-platform eliminates re-entry — invoicing, estimates, and work order tracking become native. Also offers managed services for scalability.
+              </div>
+            </div>
+            <div class="detail-item" style="border-left-color: #8B5CF6;">
+              <div class="detail-label">Facilit</div>
+              <div class="detail-text">
+                <strong>Capability advantage:</strong> May include some time/punch functionality that overlaps with Findd. Different implementation model. Mobile client available. Worth evaluating for cost-to-feature ratio.
+              </div>
+            </div>
+          </div>
+          <div class="decision-box">
+            <div class="decision-icon">&#x2666;&#xFE0F;</div>
+            <div>
+              <div class="decision-label">Decision Point</div>
+              <div class="decision-text">
+                Joanne wants to see the <strong>full end-state picture</strong> — including how the chosen work order system connects to time/labor and payroll — before committing. This decision gates much of the downstream phasing. Key factors: client alignment (Corrigo edge), feature overlap with Findd (Facilit consideration), total cost of ownership, and managed services needs.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="area-card">
+      <div class="area-card-header" onclick="toggleCard(this)">
+        <div class="area-card-left">
+          <div class="step-num" style="background: var(--color-wos);">3</div>
+          <div>
+            <div class="area-card-title">Future State: Work Order System + Findd Execution Layer</div>
+            <div class="area-card-owner">How the system of record connects to field execution</div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="area-card-body">
+        <div class="area-card-content">
+          <p style="font-size:14px; color: var(--gray-600); margin-bottom: 12px;">
+            The proposed architecture separates the <strong>system of record</strong> (Corrigo/Facilit — managing intake, tracking, invoicing, client communication) from the <strong>execution layer</strong> (Findd — managing field dispatch, time capture, materials, and work completion). These connect via API integration so field staff only use one mobile app.
+          </p>
+          <div class="integration-diagram" style="padding: 20px; margin: 12px 0;">
+            <div class="diagram-row">
+              <div class="diagram-box" style="background: var(--color-wos-bg); border-color: var(--color-wos); color: var(--color-wos); font-size: 13px;">
+                Corrigo / Facilit<br><span style="font-weight:400; font-size:12px;">Work Order System of Record</span>
+              </div>
+              <div class="diagram-arrow">&#x2194;&#xFE0F;</div>
+              <div class="diagram-box" style="background: var(--color-tl-bg); border-color: var(--color-tl); color: var(--color-tl); font-size: 13px;">
+                Findd Work Ops<br><span style="font-weight:400; font-size:12px;">Execution + Time Capture</span>
+              </div>
+              <div class="diagram-arrow">&#x2192;</div>
+              <div class="diagram-box" style="background: var(--color-hr-bg); border-color: var(--color-hr); color: var(--color-hr); font-size: 13px;">
+                ADP / NAV<br><span style="font-weight:400; font-size:12px;">Payroll + Billing</span>
+              </div>
+            </div>
+            <div class="diagram-caption">API integration means field techs use a single mobile app (Findd) for both time and work order execution</div>
+          </div>
+          <div class="callout">
+            <div class="callout-icon">&#x1F4A1;</div>
+            <div class="callout-text">
+              <strong>Key insight from the call:</strong> The work order system handles the "what" (intake, tracking, invoicing, client communication), while Findd handles the "how" (dispatch, execution, time capture, materials, photos, signatures). They connect via API so you don't need two apps in the field.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="area-card">
+      <div class="area-card-header" onclick="toggleCard(this)">
+        <div class="area-card-left">
+          <div class="step-num" style="background: var(--color-wos);">4</div>
+          <div>
+            <div class="area-card-title">Findd AI Agent ("DiDi") — Email-to-Work-Ticket Automation</div>
+            <div class="area-card-owner">
+              <span class="tag tag-opportunity">Demo Scheduled — Wednesday</span>
+            </div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="area-card-body">
+        <div class="area-card-content">
+          <p style="font-size:14px; color: var(--gray-600); margin-bottom: 12px;">
+            One of the most immediately impactful capabilities. Today, emails from clients and systems go to the service desk where a human re-enters them into NAV. Findd's AI agent can automate this.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-item future">
+              <div class="detail-label">How It Works</div>
+              <div class="detail-text">
+                Forward any email (work order, estimate approval, client request) to "DiDi." The AI agent parses the content, understands AAA's company hierarchy and context, generates the work ticket with all fields, and dispatches it to the correct technician.
+              </div>
+            </div>
+            <div class="detail-item future">
+              <div class="detail-label">Missing Info Handling</div>
+              <div class="detail-text">
+                If required fields are missing (e.g., work address, PO number), DiDi automatically responds to the sender asking for the specific missing information before completing the ticket.
+              </div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">AAA Impact</div>
+              <div class="detail-text">
+                Eliminates the manual re-entry bottleneck at the service desk. Works regardless of which work order system of record AAA chooses — this can run in parallel with any future platform.
+              </div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Input Formats</div>
+              <div class="detail-text">Email, text message, forwarded estimates — any format containing customer info, location, and work description</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AREA 2: TIME & LABOR -->
+  <div class="section" id="area2">
+    <div class="section-header">
+      <div class="section-icon" style="background: var(--color-tl-light);">
+        <span>&#x23F1;</span>
+      </div>
+      <div>
+        <div class="section-title">Area 2: Time & Labor + Work Order Execution</div>
+        <div class="section-desc">How field technicians capture time, execute work, and track materials — all from one mobile app</div>
+      </div>
+    </div>
+
+    <div class="area-card">
+      <div class="area-card-header" onclick="toggleCard(this)">
+        <div class="area-card-left">
+          <div class="step-num" style="background: var(--color-tl);">1</div>
+          <div>
+            <div class="area-card-title">Current State: Manual Time Cards + Expandit + NAV</div>
+            <div class="area-card-owner">Full-time employee reviewing and editing time cards daily</div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="area-card-body">
+        <div class="area-card-content">
+          <div class="detail-grid">
+            <div class="detail-item current">
+              <div class="detail-label">Time Capture Today</div>
+              <div class="detail-text">Field techs record time in Expandit, which flows into NAV for payroll and billing. Frequent punch errors require a full-time person reviewing and correcting time cards daily.</div>
+            </div>
+            <div class="detail-item current">
+              <div class="detail-label">In-Office Staff</div>
+              <div class="detail-text">Using BambooHR timekeeping (separate system, extra fee — Joanne may not have been fully aware of this cost).</div>
+            </div>
+            <div class="detail-item challenge">
+              <div class="detail-label">Complex Pay Rules</div>
+              <div class="detail-text">Portal-to-portal billing, incentive travel (first/last 60 min excluded from OT), overtime & double time billing, 4-hour minimums for billing, per diems, subcontractor tracking.</div>
+            </div>
+            <div class="detail-item challenge">
+              <div class="detail-label">Ownership Expectations</div>
+              <div class="detail-text">Joanne doesn't believe in time cards — wants punches. Requires offline capability (basements, lead-paint walls, restricted facilities). Expects real-time accuracy.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="area-card">
+      <div class="area-card-header" onclick="toggleCard(this)">
+        <div class="area-card-left">
+          <div class="step-num" style="background: var(--color-tl);">2</div>
+          <div>
+            <div class="area-card-title">Findd Time & Labor Capabilities</div>
+            <div class="area-card-owner">Addressing AAA's complex pay rules and offline needs</div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="area-card-body">
+        <div class="area-card-content">
+          <p style="font-size:14px; color: var(--gray-600); margin-bottom: 12px;">
+            Findd's platform was purpose-built for facility services organizations with exactly these kinds of complex requirements. Key capabilities that directly address AAA's needs:
+          </p>
+          <div class="detail-grid">
+            <div class="detail-item future">
+              <div class="detail-label">Offline Capability</div>
+              <div class="detail-text">Full offline operation including time punch, facial recognition, and work order execution. Syncs automatically when connectivity returns — no data loss even in basements or restricted facilities.</div>
+            </div>
+            <div class="detail-item future">
+              <div class="detail-label">Complex Pay Rule Engine</div>
+              <div class="detail-text">Configurable overtime classes, pay classes, and a scripting layer for custom rules. E.g., "for these jobs, 4-hour minimum pay" or portal-to-portal travel allocation. Handles collective bargaining agreements — one Findd client manages 50+ CBAs.</div>
+            </div>
+            <div class="detail-item future">
+              <div class="detail-label">Exception Management</div>
+              <div class="detail-text">"Genius bar" of exceptions: missing punches, geofence violations, late clock-ins, drive-time misallocations. Each type can be toggled on/off. Surfaces only what needs attention — eliminates the full-time manual review role.</div>
+            </div>
+            <div class="detail-item future">
+              <div class="detail-label">Travel Time Automation</div>
+              <div class="detail-text">Travel between jobs auto-calculated. Can be allocated to secondary job for portal-to-portal. Incentive travel rules (first/last 60 excluded from OT) are configurable.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="area-card">
+      <div class="area-card-header" onclick="toggleCard(this)">
+        <div class="area-card-left">
+          <div class="step-num" style="background: var(--color-tl);">3</div>
+          <div>
+            <div class="area-card-title">Work Ops: Field Execution in One Mobile App</div>
+            <div class="area-card-owner">Purchases, per diems, POs, receipts, and work completion</div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="area-card-body">
+        <div class="area-card-content">
+          <p style="font-size:14px; color: var(--gray-600); margin-bottom: 12px;">
+            Beyond time tracking, field techs need to capture purchases (Home Depot cards), per diems, PO references, receipts, photos, and signatures. Today this happens in Expandit and flows to NAV. In the Findd model, it's all in one app.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-item future">
+              <div class="detail-label">Work Order Categories</div>
+              <div class="detail-text">Library of categories: purchase, service, per diem, subcontractor time, etc. Each tech sees only what's relevant to them. Wizard-style entry (not forms) — required vs. optional fields configurable.</div>
+            </div>
+            <div class="detail-item future">
+              <div class="detail-label">Receipt & Material Capture</div>
+              <div class="detail-text">Snap photo of receipt, enter line items and amounts, attach to work order. Replaces manual Expandit entry and back-end reconciliation of Home Depot credit card statements.</div>
+            </div>
+            <div class="detail-item future">
+              <div class="detail-label">Dual-Purpose Data</div>
+              <div class="detail-text">Every item captured serves both costing (what did this job cost us?) and billing (what do we charge the client?). Data exports to payroll (ADP) for employee pay and to NAV/ERP for invoicing.</div>
+            </div>
+            <div class="detail-item future">
+              <div class="detail-label">Real-Time Dashboards</div>
+              <div class="detail-text">Estimates vs. actuals triage in real time — don't have to wait for payroll to run. Dashboard updates hourly; finals come after payroll with fully burdened rates.</div>
+            </div>
+          </div>
+          <div class="callout">
+            <div class="callout-icon">&#x1F4B3;</div>
+            <div class="callout-text">
+              <strong>Home Depot API integration:</strong> Josh mentioned AAA has explored importing Home Depot costs via their API in the past. This could be revisited as part of the Findd implementation to auto-populate material costs rather than relying on manual entry.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AREA 3: HR & PAYROLL -->
+  <div class="section" id="area3">
+    <div class="section-header">
+      <div class="section-icon" style="background: var(--color-hr-light);">
+        <span>&#x1F4B0;</span>
+      </div>
+      <div>
+        <div class="section-title">Area 3: HR & Payroll Components</div>
+        <div class="section-desc">Transitioning from NAV embedded payroll (Primo Payday) to ADP</div>
+      </div>
+    </div>
+
+    <div class="area-card">
+      <div class="area-card-header" onclick="toggleCard(this)">
+        <div class="area-card-left">
+          <div class="step-num" style="background: var(--color-hr);">1</div>
+          <div>
+            <div class="area-card-title">Current State: Payroll Embedded in NAV</div>
+            <div class="area-card-owner">
+              <span class="tag tag-risk">High Risk — Tightly Coupled</span>
+            </div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="area-card-body">
+        <div class="area-card-content">
+          <p style="font-size:14px; color: var(--gray-600); margin-bottom: 12px;">
+            Payroll is the "heart" of the NAV system. Changing it affects everything else because it's tightly integrated with time capture, burden rates, job costing, inventory/materials, and invoicing.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-item current">
+              <div class="detail-label">Current Payroll</div>
+              <div class="detail-text">Primo Payday, embedded within NAV. Time data from Expandit flows directly into NAV payroll. Burden rates loop back for job costing and profitability.</div>
+            </div>
+            <div class="detail-item current">
+              <div class="detail-label">What Depends on It</div>
+              <div class="detail-text">Job costing, burden rate calculations, profitability reporting (Power BI), invoicing, inventory tracking — essentially the entire financial backbone.</div>
+            </div>
+            <div class="detail-item challenge">
+              <div class="detail-label">The Catch-22</div>
+              <div class="detail-text">Pulling payroll out of NAV breaks the data flow to burden rates and profitability. But keeping it blocks the multi-state expansion ADP would enable. Interim steps and workarounds needed.</div>
+            </div>
+            <div class="detail-item challenge">
+              <div class="detail-label">Multi-State Pressure</div>
+              <div class="detail-text">AAA is expanding into other states. NAV's embedded payroll can't scale for multi-state compliance. This is driving the urgency for ADP.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="area-card">
+      <div class="area-card-header" onclick="toggleCard(this)">
+        <div class="area-card-left">
+          <div class="step-num" style="background: var(--color-hr);">2</div>
+          <div>
+            <div class="area-card-title">Future State: ADP Payroll + Findd Time Feed</div>
+            <div class="area-card-owner">Clean cutover target: January 1, 2027</div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="area-card-body">
+        <div class="area-card-content">
+          <p style="font-size:14px; color: var(--gray-600); margin-bottom: 12px;">
+            The proposed model: Findd captures all time data and exports it to ADP for payroll processing. Simultaneously, cost data (but not payroll) continues to flow to NAV or Power BI for profitability and billing.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-item future">
+              <div class="detail-label">Time Data Flow</div>
+              <div class="detail-text">Findd → ADP (for payroll). Findd → NAV or Power BI (for job costing, burden rates, profitability). Subcontractor time tracked in Findd but doesn't go to ADP.</div>
+            </div>
+            <div class="detail-item future">
+              <div class="detail-label">Billing Data Flow</div>
+              <div class="detail-text">Findd work order completion data → export to NAV for invoicing (or Power BI for profitability analysis). Format TBD — needs to match billing team's workflow.</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">ADP Environment Build</div>
+              <div class="detail-text">Run in parallel: build ADP environment with test data, configure all pay rules, load historical data. Goal is a super clean cutover with nothing missing.</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Power BI Integration</div>
+              <div class="detail-text">AAA already runs custom profitability reports in Power BI from NAV. Findd can feed additional data sources into Power BI, potentially eliminating the need for some data to live in NAV at all.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="area-card">
+      <div class="area-card-header" onclick="toggleCard(this)">
+        <div class="area-card-left">
+          <div class="step-num" style="background: var(--color-hr);">3</div>
+          <div>
+            <div class="area-card-title">Billing: The Manual Layer That Stays (For Now)</div>
+            <div class="area-card-owner">100% manual billing review — rules differ from payroll</div>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="area-card-body">
+        <div class="area-card-content">
+          <p style="font-size:14px; color: var(--gray-600); margin-bottom: 12px;">
+            An important nuance from the call: billing rules at AAA are different from payroll rules. The 4-hour minimums, overtime markups, and T&M calculations apply to what the <em>client</em> is charged — not necessarily what the <em>employee</em> is paid. This means billing stays a manual review process, but can be streamlined.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-item challenge">
+              <div class="detail-label">Today</div>
+              <div class="detail-text">Every work order is manually reviewed by billing staff. They apply client-specific rules (4-hour minimums, markup rates, fixed-price vs. T&M) and complete the invoice in NAV.</div>
+            </div>
+            <div class="detail-item future">
+              <div class="detail-label">Streamlined Future</div>
+              <div class="detail-text">Findd compiles all cost data (labor, materials, per diems, subcontractor) per work order. Export to billing team in their preferred format. They review, apply client rules, and invoice. Reduces data assembly time significantly.</div>
+            </div>
+          </div>
+          <div class="callout">
+            <div class="callout-icon">&#x1F4CA;</div>
+            <div class="callout-text">
+              <strong>Power BI opportunity:</strong> Since profitability reporting already lives in Power BI, cost data from Findd could be joined with NAV invoicing data there — giving Joanne real-time profitability views without everything needing to live inside NAV.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTEGRATION MAP -->
+  <div class="section" id="integrations">
+    <div class="section-header">
+      <div class="section-icon" style="background: var(--color-integration-light);">
+        <span>&#x1F517;</span>
+      </div>
+      <div>
+        <div class="section-title">Integration Map: How the Three Areas Connect</div>
+        <div class="section-desc">Data flows between systems in the future state architecture</div>
+      </div>
+    </div>
+
+    <div class="integration-diagram">
+      <div class="diagram-title">Future State Data Flow Architecture</div>
+
+      <!-- Top row: External sources -->
+      <div style="text-align:center; margin-bottom:8px;">
+        <span class="tag tag-system" style="font-size:13px; padding: 6px 16px;">Client Portals (Corrigo, etc.)</span>
+        <span class="tag tag-system" style="font-size:13px; padding: 6px 16px;">Email / Phone</span>
+        <span class="tag tag-system" style="font-size:13px; padding: 6px 16px;">CRM (Proposals)</span>
+      </div>
+      <div class="diagram-arrow-down">&#x2B07;&#xFE0F;</div>
+
+      <!-- Work Order System -->
+      <div class="diagram-row">
+        <div class="diagram-box" style="background: var(--color-wos-bg); border-color: var(--color-wos); color: var(--color-wos); min-width: 300px;">
+          <strong>Work Order System of Record</strong><br>
+          <span style="font-weight:400; font-size:12px;">Corrigo / Facilit — Intake, tracking, client invoicing</span>
+        </div>
+      </div>
+      <div class="diagram-arrow-down">&#x2B07;&#xFE0F; API: Dispatch work orders</div>
+
+      <!-- Findd (center) -->
+      <div class="diagram-row">
+        <div class="diagram-box" style="background: var(--color-tl-bg); border-color: var(--color-tl); color: var(--color-tl); min-width: 360px; padding: 20px 28px;">
+          <strong>Findd Platform</strong><br>
+          <span style="font-weight:400; font-size:12px;">
+            Time & labor | Work order execution | Materials & receipts<br>
+            Offline mobile app | AI work ticket agent (DiDi)<br>
+            Exception management | Real-time dashboards
+          </span>
+        </div>
+      </div>
+
+      <!-- Bottom outputs -->
+      <div style="display: flex; justify-content: center; gap: 40px; margin-top: 8px; flex-wrap: wrap;">
+        <div style="text-align: center;">
+          <div class="diagram-arrow-down">&#x2B07;&#xFE0F;</div>
+          <div style="font-size: 11px; color: var(--gray-500); margin-bottom: 6px;">Time data export</div>
+          <div class="diagram-box" style="background: var(--color-hr-bg); border-color: var(--color-hr); color: var(--color-hr); font-size: 13px;">
+            <strong>ADP Payroll</strong><br>
+            <span style="font-weight:400; font-size:11px;">Employee pay, tax, multi-state</span>
+          </div>
+        </div>
+        <div style="text-align: center;">
+          <div class="diagram-arrow-down">&#x2B07;&#xFE0F;</div>
+          <div style="font-size: 11px; color: var(--gray-500); margin-bottom: 6px;">Cost & billing data</div>
+          <div class="diagram-box" style="background: var(--gray-100); border-color: var(--gray-400); color: var(--gray-700); font-size: 13px;">
+            <strong>NAV (ERP)</strong><br>
+            <span style="font-weight:400; font-size:11px;">Invoicing, job costing, inventory</span>
+          </div>
+        </div>
+        <div style="text-align: center;">
+          <div class="diagram-arrow-down">&#x2B07;&#xFE0F;</div>
+          <div style="font-size: 11px; color: var(--gray-500); margin-bottom: 6px;">Reporting data</div>
+          <div class="diagram-box" style="background: #FFF7ED; border-color: #F97316; color: #C2410C; font-size: 13px;">
+            <strong>Power BI</strong><br>
+            <span style="font-weight:400; font-size:11px;">Profitability, dashboards, analytics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="area-card">
+      <div class="area-card-header" onclick="toggleCard(this)">
+        <div class="area-card-left">
+          <div class="area-card-title">Key Integration Points & Data Flows</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="area-card-body">
+        <div class="area-card-content">
+          <div class="detail-grid">
+            <div class="detail-item integration">
+              <div class="detail-label">Corrigo/Facilit &#x2192; Findd</div>
+              <div class="detail-text">Work order dispatch via API. Findd receives the ticket and makes it available in the mobile app for field execution. Field tech doesn't need to open the work order platform directly.</div>
+            </div>
+            <div class="detail-item integration">
+              <div class="detail-label">Findd &#x2192; ADP</div>
+              <div class="detail-text">Time data export: hours, pay classes, overtime calculations, per diem pay. Employee-related costs only. Subcontractor time stays in Findd for billing but doesn't go to ADP.</div>
+            </div>
+            <div class="detail-item integration">
+              <div class="detail-label">Findd &#x2192; NAV (Interim)</div>
+              <div class="detail-text">During transition: export file from Findd replaces Expandit data feed. Keeps job costing, burden rates, and invoicing flowing in NAV while ADP takes over payroll.</div>
+            </div>
+            <div class="detail-item integration">
+              <div class="detail-label">Findd &#x2192; Power BI</div>
+              <div class="detail-text">Direct data feed for profitability dashboards. Joins with NAV invoicing data. May eventually reduce the need for some data to live in NAV at all.</div>
+            </div>
+            <div class="detail-item integration">
+              <div class="detail-label">Email / SMS &#x2192; Findd AI (DiDi)</div>
+              <div class="detail-text">Any inbound communication forwarded to DiDi gets parsed, validated (with missing-info follow-up), and converted to a work ticket. Works alongside or independently of the work order system of record.</div>
+            </div>
+            <div class="detail-item integration">
+              <div class="detail-label">Findd &#x2192; Work Order System (Completion)</div>
+              <div class="detail-text">When field work is complete, status, photos, signatures, materials used, and costs flow back to the system of record for client-facing invoicing and reporting.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASED APPROACH -->
+  <div class="section" id="phasing">
+    <div class="section-header">
+      <div class="section-icon" style="background: var(--color-phase-light);">
+        <span>&#x1F4C5;</span>
+      </div>
+      <div>
+        <div class="section-title">Phased Implementation Approach</div>
+        <div class="section-desc">Crawl, walk, run — what can be staged, what runs in parallel, and the target cutover</div>
+      </div>
+    </div>
+
+    <div class="callout" style="background: #EFF6FF; border-color: #93C5FD;">
+      <div class="callout-icon">&#x1F3AF;</div>
+      <div class="callout-text">
+        <strong>Josh Mueller's stated goal:</strong> "Run parallel everything until the new year, then a clean cutover for payroll systems. If by January 1st we can cut over to the new payroll system and a new work order system, I'd be stoked. What the rest of this year looks like, I don't really care — we've got to do what we've got to do to get there."
+      </div>
+    </div>
+
+    <div class="timeline">
+      <!-- Phase 1 -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: var(--color-tl);"></div>
+        <div class="timeline-date">Phase 1: April – June 2026</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Start with Time & Labor (Findd)</div>
+          <div class="timeline-desc">
+            Deploy Findd for time capture alongside Expandit. Start with a pilot group of field techs. Configure complex pay rules (portal-to-portal, incentive travel, OT/DT, minimums). Set up export file to NAV so payroll continues uninterrupted via current Primo Payday process.<br><br>
+            <strong>Why start here:</strong> Time and labor is the foundation that feeds both payroll (Area 3) and work order execution (Area 1). Getting it right first de-risks everything downstream. And it's independent of the work order system-of-record decision.
+          </div>
+          <div class="timeline-tags">
+            <span class="tag tag-parallel">Can start immediately</span>
+            <span class="tag tag-system">Findd</span>
+            <span class="tag tag-system">NAV (export)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 1.5 -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: var(--color-wos);"></div>
+        <div class="timeline-date">Phase 1b: Parallel — April – June 2026</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Begin ADP Environment Build + Work Order System Evaluation</div>
+          <div class="timeline-desc">
+            <strong>In parallel with Phase 1:</strong><br>
+            <em>ADP:</em> Build the ADP environment using test data. Configure pay rules, tax setup for multi-state, load historical employee data. This runs in the background while Findd is being proven out with live time data.<br><br>
+            <em>Work Order System:</em> Continue evaluating Corrigo vs. Facilit. Assess feature overlap with Findd, cost, client alignment, managed services needs. Make a decision by end of this phase.
+          </div>
+          <div class="timeline-tags">
+            <span class="tag tag-parallel">Runs parallel to Phase 1</span>
+            <span class="tag tag-system">ADP</span>
+            <span class="tag tag-decision">Corrigo vs. Facilit decision</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: var(--color-wos);"></div>
+        <div class="timeline-date">Phase 2: July – September 2026</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Scale Time + Add Work Order Execution</div>
+          <div class="timeline-desc">
+            Roll Findd time capture out to all field techs. Retire Expandit as primary time system (keep as fallback). Begin deploying Findd Work Ops for work order execution — start with one or two large facilities to prove the model, then scale.<br><br>
+            Integrate the chosen work order system (Corrigo/Facilit) with Findd via API for dispatch. Field techs stay in one app.<br><br>
+            <strong>Billing bridge:</strong> Findd compiles cost data per work order. Export format defined with billing team. Manual review continues but assembly time is cut significantly.
+          </div>
+          <div class="timeline-tags">
+            <span class="tag tag-system">Findd (full rollout)</span>
+            <span class="tag tag-system">Corrigo / Facilit</span>
+            <span class="tag tag-opportunity">Expandit sunset begins</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: var(--color-hr);"></div>
+        <div class="timeline-date">Phase 3: October – December 2026</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Parallel Payroll Run + Final Validation</div>
+          <div class="timeline-desc">
+            Run ADP payroll in parallel with NAV/Primo Payday for at least one full payroll cycle (ideally two). Validate that time data from Findd flows correctly to ADP, all pay rules produce identical results, and tax calculations are accurate for all states.<br><br>
+            Finalize the NAV interim strategy: determine which data NAV still needs post-payroll cutover (job costing, invoicing, inventory) and set up the export paths from Findd and ADP to keep those flowing.<br><br>
+            <strong>Burden rates:</strong> This is the critical dependency. When payroll leaves NAV, burden rate calculations need a new home — either calculated in Findd/ADP and exported, or moved to Power BI reporting.
+          </div>
+          <div class="timeline-tags">
+            <span class="tag tag-risk">Parallel payroll — validate carefully</span>
+            <span class="tag tag-system">ADP</span>
+            <span class="tag tag-system">NAV (interim)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: #10B981;"></div>
+        <div class="timeline-date">Phase 4: January 1, 2027</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Clean Cutover — New Year, New Systems</div>
+          <div class="timeline-desc">
+            <strong>Payroll:</strong> ADP goes live as primary payroll. Primo Payday in NAV is turned off. New year start provides clean tax/accounting boundary.<br>
+            <strong>Work Orders:</strong> Corrigo/Facilit fully operational with Findd execution layer. Custom AAA portal sunset.<br>
+            <strong>Time:</strong> Findd is sole time capture platform. Expandit fully retired.<br>
+            <strong>Reporting:</strong> Power BI dashboards pulling from Findd + ADP + NAV (invoicing) for unified profitability view.
+          </div>
+          <div class="timeline-tags">
+            <span class="tag tag-opportunity">Target go-live</span>
+            <span class="tag tag-opportunity">Clean accounting boundary</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beyond -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background: var(--gray-400);"></div>
+        <div class="timeline-date">Beyond: 2027+</div>
+        <div class="timeline-content">
+          <div class="timeline-title">NAV/ERP Modernization (Future Horizon)</div>
+          <div class="timeline-desc">
+            With payroll and time extracted from NAV, and work orders in a modern platform, NAV's footprint shrinks to invoicing, inventory, and job costing. Josh anticipates needing to migrate the back-end ERP within a few years — potentially to Microsoft Business Central or another cloud platform. The 2026 changes set the foundation for that eventual move by reducing NAV dependencies.
+          </div>
+          <div class="timeline-tags">
+            <span class="tag tag-decision">Future decision</span>
+            <span class="tag tag-system">Business Central?</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- What runs in parallel -->
+    <div class="area-card">
+      <div class="area-card-header" onclick="toggleCard(this)">
+        <div class="area-card-left">
+          <div class="area-card-title">What Can Run in Parallel vs. What Must Be Staged</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="area-card-body">
+        <div class="area-card-content">
+          <div class="detail-grid">
+            <div class="detail-item" style="border-left-color: #7C3AED;">
+              <div class="detail-label">Can Run in Parallel</div>
+              <div class="detail-text">
+                <strong>Findd time capture</strong> alongside Expandit (export to NAV continues)<br>
+                <strong>ADP environment build</strong> while current payroll runs normally<br>
+                <strong>Work order system evaluation</strong> while time/labor is being deployed<br>
+                <strong>AI email agent (DiDi)</strong> can supplement service desk immediately
+              </div>
+            </div>
+            <div class="detail-item" style="border-left-color: #EF4444;">
+              <div class="detail-label">Must Be Staged / Sequenced</div>
+              <div class="detail-text">
+                <strong>Payroll cutover</strong> — must happen at a clean accounting boundary (Jan 1)<br>
+                <strong>NAV payroll shutdown</strong> — only after ADP is validated in parallel<br>
+                <strong>Burden rate migration</strong> — needs a plan before payroll leaves NAV<br>
+                <strong>Expandit retirement</strong> — only after Findd is proven with full field staff
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEXT STEPS -->
+  <div class="section" id="next-steps">
+    <div class="section-header">
+      <div class="section-icon" style="background: #DBEAFE;">
+        <span>&#x1F680;</span>
+      </div>
+      <div>
+        <div class="section-title">Immediate Next Steps</div>
+        <div class="section-desc">Actions agreed to on the March 23 call</div>
+      </div>
+    </div>
+
+    <div class="area-card open">
+      <div class="area-card-header" onclick="toggleCard(this)">
+        <div class="area-card-left">
+          <div class="area-card-title">Action Items & Follow-Ups</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="area-card-body">
+        <div class="area-card-content">
+          <div class="detail-grid" style="grid-template-columns: 1fr;">
+            <div class="detail-item future" style="display: flex; gap: 16px; align-items: flex-start;">
+              <div style="font-size: 20px; flex-shrink: 0;">&#x1F4E7;</div>
+              <div>
+                <div class="detail-label">Demo: Email-to-Work-Ticket (DiDi AI Agent)</div>
+                <div class="detail-text"><strong>Owner:</strong> Josh (Findd) &nbsp;&nbsp;|&nbsp;&nbsp; <strong>When:</strong> Wednesday March 25, 1:00 PM PST<br>Show how incoming emails are auto-parsed into work tickets with dispatch. Focus on the AAA use case: client emails → automated ticket creation → missing info follow-up.</div>
+              </div>
+            </div>
+            <div class="detail-item" style="display: flex; gap: 16px; align-items: flex-start; border-left-color: var(--color-phase);">
+              <div style="font-size: 20px; flex-shrink: 0;">&#x1F4C4;</div>
+              <div>
+                <div class="detail-label">Phased Implementation Plan</div>
+                <div class="detail-text"><strong>Owner:</strong> Josh (Findd) + Nir (ADP) &nbsp;&nbsp;|&nbsp;&nbsp; <strong>When:</strong> Before Wednesday call<br>Draft the phased rollout plan covering parallel systems, cutover milestones, and how work is managed during the transition. This is what Joanne needs to see.</div>
+              </div>
+            </div>
+            <div class="detail-item" style="display: flex; gap: 16px; align-items: flex-start; border-left-color: var(--color-integration);">
+              <div style="font-size: 20px; flex-shrink: 0;">&#x1F4BE;</div>
+              <div>
+                <div class="detail-label">Billing Export Format Discussion</div>
+                <div class="detail-text"><strong>Owner:</strong> Josh Mueller (AAA) + Josh (Findd) &nbsp;&nbsp;|&nbsp;&nbsp; <strong>When:</strong> TBD<br>Define what format and fields the billing team needs from Findd to review and complete invoices. Explore Power BI integration for profitability reporting.</div>
+              </div>
+            </div>
+            <div class="detail-item" style="display: flex; gap: 16px; align-items: flex-start; border-left-color: var(--gray-400);">
+              <div style="font-size: 20px; flex-shrink: 0;">&#x1F3AC;</div>
+              <div>
+                <div class="detail-label">Record Demo for Joanne</div>
+                <div class="detail-text"><strong>Owner:</strong> Josh Mueller (AAA) &nbsp;&nbsp;|&nbsp;&nbsp; <strong>When:</strong> After Wednesday call<br>Joanne prefers the full picture before engaging. A recorded demo + phased plan document gives her what she needs to evaluate without a live call (where she'd "chew us up and spit us out" prematurely).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY FOOTER -->
+  <div class="summary-footer">
+    <h3>Summary</h3>
+    <p>
+      AAA Services is undertaking a multi-system modernization across three interconnected areas: work order management (evaluating Corrigo/Facilit), time & labor execution (Findd), and HR/payroll (migrating to ADP from NAV's embedded Primo Payday). The key challenge is that these systems are tightly coupled inside NAV today, so changes must be carefully phased.
+    </p>
+    <p>
+      The recommended approach is to start with Findd time & labor (it's independent of the work order system decision), build the ADP environment in parallel, evaluate and select the work order system of record, then execute a clean payroll cutover on January 1, 2027. Throughout the transition, NAV continues to handle invoicing and job costing via export files from the new systems.
+    </p>
+    <p style="opacity: 0.6; font-size: 13px; margin-top: 20px;">
+      <strong>Key stakeholder note:</strong> Joanne (owner) wants the full end-state picture before committing. This document and the upcoming demo + phased plan are designed to provide that clarity.
+    </p>
+    <div style="margin-top: 24px;">
+      <div style="font-size: 13px; font-weight: 600; margin-bottom: 10px; opacity: 0.7;">Systems Referenced</div>
+      <div class="systems-list">
+        <span class="system-badge">Microsoft Dynamics NAV</span>
+        <span class="system-badge">Primo Payday</span>
+        <span class="system-badge">ADP</span>
+        <span class="system-badge">Findd</span>
+        <span class="system-badge">Corrigo Enterprise</span>
+        <span class="system-badge">Facilit</span>
+        <span class="system-badge">Expandit</span>
+        <span class="system-badge">BambooHR</span>
+        <span class="system-badge">Power BI</span>
+        <span class="system-badge">Home Depot API</span>
+        <span class="system-badge">Custom AAA Web Portal</span>
+        <span class="system-badge">External CRM</span>
+      </div>
+    </div>
+    <p style="opacity: 0.4; font-size: 11px; margin-top: 24px;">
+      Based on AAA + Findd + ADP call, March 23, 2026 &nbsp;|&nbsp; Participants: Josh Mueller (AAA), Josh (Findd), Nir Levy (ADP)
+    </p>
+  </div>
+
+</div>
+
+<script>
+function toggleCard(header) {
+  const card = header.closest('.area-card');
+  card.classList.toggle('open');
+}
+
+function navigateTo(id, btn) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Update active nav
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+// Intersection observer for nav highlighting
+const sections = document.querySelectorAll('.section');
+const navButtons = document.querySelectorAll('.nav-btn');
+const sectionIds = ['overview', 'area1', 'area2', 'area3', 'integrations', 'phasing', 'next-steps'];
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = sectionIds.indexOf(entry.target.id);
+      if (idx >= 0) {
+        navButtons.forEach(btn => btn.classList.remove('active'));
+        navButtons[idx].classList.add('active');
+      }
+    }
+  });
+}, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+
+sections.forEach(section => observer.observe(section));
+
+// Keyboard navigation: left/right arrows cycle through sections
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    const activeIdx = [...navButtons].findIndex(btn => btn.classList.contains('active'));
+    let newIdx;
+    if (e.key === 'ArrowRight') {
+      newIdx = Math.min(activeIdx + 1, sectionIds.length - 1);
+    } else {
+      newIdx = Math.max(activeIdx - 1, 0);
+    }
+    const el = document.getElementById(sectionIds[newIdx]);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      navButtons.forEach(btn => btn.classList.remove('active'));
+      navButtons[newIdx].classList.add('active');
+    }
+  }
+});
+</script>
+
+</body>
+</html>
